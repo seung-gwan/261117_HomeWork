@@ -11,7 +11,7 @@ header, footer {
 }
 
 .game2, .game2-thumb {
-    background-color: #1c302f;
+    background-color: #101219;
 }
 
 main {
@@ -27,11 +27,6 @@ header a {
     font-size: 200%;
 }
 
-#menu a:hover, #lang:hover {
-    color: #d9fa72;
-    background-color: #232735;
-}
-
 header a:hover {
     color: #ebffa8;
 }
@@ -42,31 +37,17 @@ footer {
 
 header form {
     margin-right: 10px;
-    margin-right: 10px;
     flex-grow: 1;
+    position: relative;
+    display: flex;
+    min-width: 0;
 }
 
 .v-hidden {
     display: none;
 }
 
-.control-next {
-    right: 0;
-}
-
-.link-nav {
-    overflow-y: auto;
-    flex-grow: 1;
-    padding: 15px;
-}
-
-#lang {
-    background-color: transparent;
-    border: 0;
-    text-align: left;
-}
-
-.game1-thumb img, #slide img {
+.game1-thumb img, .game2-thumb img, #slide img {
     display: block;
     width: 100%;
     height: 100%;
@@ -76,16 +57,43 @@ header form {
 #search {
     width: 100%;
     padding: 10px;
+    min-width: 0;
+}
+
+#go {
+    border-radius: 0;
+    flex-shrink: 0;
+}
+
+#result {
+    top: 100%;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background-color: #191c26;
+    z-index: 10;
+}
+
+#result a, #result p {
+    letter-spacing: 0;
+    text-decoration: none;
+    font-weight: normal;
+    color: #f4f5f8;
+    font-size: 100%;
+    display: block;
+    padding: 10px;
+    margin: 0;
+}
+
+#result a:hover, #result a:focus {
+    color: #d9fa72;
+    background-color: #232735;
 }
 
 @media (min-width: 580px) {
     #games article {
         width: 50%;
     }
-}
-
-#menu h2 {
-    font-size: 125%;
 }
 
 body {
@@ -104,23 +112,6 @@ body {
     text-align: center;
 }
 
-.nav-end {
-    display: flex;
-    border: 0;
-    top: 0;
-    position: fixed;
-    transition: transform .3s ease-in-out;
-    right: 0;
-    transform: translateX(100%);
-    width: 400px;
-    background-color: #191c26;
-    flex-direction: column;
-    z-index: 1050;
-    visibility: hidden;
-    bottom: 0;
-    max-width: 100%;
-}
-
 .game1, .game1-thumb {
     background-color: #040d25;
 }
@@ -129,42 +120,8 @@ body {
     color: #d9fa72;
 }
 
-.control-prev, .control-next {
-    bottom: 0;
-    background-color: transparent;
-    border: 0;
-    top: 0;
-    position: absolute;
-    width: 15%;
-    color: #bbc0ce;
-    padding: 0;
-    width: 15%;
-    z-index: 1;
-}
-
-.nav-head {
-    justify-content: space-between;
-    padding: 15px;
-    align-items: center;
-    display: flex;
-}
-
-#menu a, #lang, #games a {
-    color: #f4f5f8;
-    text-decoration: none;
-}
-
-.nav-head h2 {
-    line-height: 150%;
-    margin: 0;
-}
-
 #empty {
     display: none;
-}
-
-.nav-end.show {
-    transform: translateX(0);
 }
 
 header nav {
@@ -182,26 +139,8 @@ main p, footer {
     margin-bottom: 0;
 }
 
-.control-prev {
-    left: 0;
-}
-
 #games {
     margin-top: 35px;
-}
-
-.prev-icon, .next-icon {
-    font-size: 200%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .nav-end {
-        transition: none;
-    }
-}
-
-.control-prev:hover, .control-next:hover {
-    color: #f4f5f8;
 }
 
 #search, header .navbar-toggler {
@@ -216,16 +155,9 @@ main p, footer {
 }
 
 /* 로또 번호 뽑기 */
-#lotto {
+#lotto, #ten {
     max-width: 750px;
     text-align: center;
-}
-
-#lotto > a {
-    display: inline-block;
-    margin-bottom: 20px;
-    color: #bbc0ce;
-    text-decoration: none;
 }
 
 #lotto > p {
@@ -240,6 +172,20 @@ main p, footer {
     margin: 30px 0;
 }
 
+#log {
+    margin-top: 30px;
+}
+
+.log-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #182028;
+}
+
 #lotto .ball {
     width: 40px;
     height: 40px;
@@ -250,7 +196,125 @@ main p, footer {
     line-height: 40px;
 }
 
-#lotto .btn {
+@media (min-width: 580px) {
+    #lotto .ball {
+        width: 60px;
+        height: 60px;
+        font-size: 160%;
+        line-height: 60px;
+    }
+}
+
+/* 10초 맞추기 */
+#ten #time {
+    margin: 30px 0 15px;
+    font-size: 300%;
+    font-weight: bold;
+    color: #f4f5f8;
+}
+
+#ten #state {
+    min-height: 25px;
+    margin-bottom: 15px;
+}
+
+/* Bootstrap */
+
+.nav-end {
+    display: flex;
+    border: 0;
+    top: 0;
+    position: fixed;
+    transition: transform .3s ease-in-out;
+    right: 0;
+    transform: translateX(100%);
+    width: 400px;
+    background-color: #191c26;
+    flex-direction: column;
+    z-index: 1050;
+    visibility: hidden;
+    bottom: 0;
+    max-width: 100%;
+}
+
+.nav-end.show {
+    transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-end {
+        transition: none;
+    }
+}
+
+.nav-head {
+    justify-content: space-between;
+    padding: 15px;
+    align-items: center;
+    display: flex;
+}
+
+.nav-head h2 {
+    line-height: 150%;
+    margin: 0;
+}
+
+.link-nav {
+    overflow-y: auto;
+    flex-grow: 1;
+    padding: 15px;
+}
+
+#menu h2 {
+    font-size: 125%;
+}
+
+#lang {
+    background-color: transparent;
+    border: 0;
+    text-align: left;
+}
+
+#menu a, #lang, #games a {
+    color: #f4f5f8;
+    text-decoration: none;
+}
+
+#menu a:hover, #lang:hover {
+    color: #d9fa72;
+    background-color: #232735;
+}
+
+.control-prev, .control-next {
+    bottom: 0;
+    background-color: transparent;
+    border: 0;
+    top: 0;
+    position: absolute;
+    width: 15%;
+    color: #bbc0ce;
+    padding: 0;
+    width: 15%;
+    z-index: 1;
+}
+
+.control-prev {
+    left: 0;
+}
+
+.control-next {
+    right: 0;
+}
+
+.prev-icon, .next-icon {
+    font-size: 200%;
+}
+
+.control-prev:hover, .control-next:hover {
+    color: #f4f5f8;
+}
+
+#lotto .btn, #ten .btn {
     padding: 10px 20px;
     margin: 5px;
     border-radius: 0;
@@ -301,13 +365,4 @@ main p, footer {
 
 #pick .modal-footer .btn {
     border-radius: 0;
-}
-
-@media (min-width: 580px) {
-    #lotto .ball {
-        width: 60px;
-        height: 60px;
-        font-size: 160%;
-        line-height: 60px;
-    }
 }

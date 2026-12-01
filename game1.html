@@ -22,9 +22,7 @@
     </header>
 
     <main id="lotto" class="box">
-        <a href="index.html#games">← 게임 목록</a>
         <h1>로또 번호 뽑기</h1>
-        <p>고정할 번호를 선택하거나, 바로 뽑기를 눌러 주세요.</p>
 
         <div id="balls" role="status">
             <span class="ball">?</span>
@@ -40,6 +38,11 @@
             번호 선택
         </button>
         <button id="draw" class="btn btn-primary" type="button">뽑기</button>
+
+        <section id="log" aria-labelledby="log-title">
+            <h2 id="log-title">뽑기 기록</h2>
+            <div id="log-list"></div>
+        </section>
     </main>
 
     <!-- Bootstrap 번호 선택 창 -->
@@ -51,7 +54,6 @@
                     <button type="button" data-bs-dismiss="modal" aria-label="닫기">×</button>
                 </div>
                 <div class="modal-body">
-                    <p>선택한 번호를 유지하고 나머지 번호를 뽑습니다.</p>
                     <p id="count" role="status">선택 0 / 6</p>
                     <div id="nums" class="d-flex flex-wrap"></div>
                 </div>
@@ -149,19 +151,37 @@
                 balls[i].textContent = nums[i];
                 balls[i].style.color = '#182028';
 
-                if (nums[i] <= 10) {
-                    balls[i].style.backgroundColor = '#fbc400';
-                } else if (nums[i] <= 20) {
-                    balls[i].style.backgroundColor = '#69c8f2';
-                } else if (nums[i] <= 30) {
-                    balls[i].style.backgroundColor = '#ff7272';
-                } else if (nums[i] <= 40) {
-                    balls[i].style.backgroundColor = '#aaaaaa';
-                } else {
-                    balls[i].style.backgroundColor = '#b0d840';
-                }
+                balls[i].style.backgroundColor = ballColor(nums[i]);
             }
+
+            updateLog(nums);
         });
+
+        function ballColor(num) {
+            if (num <= 10) {
+                return '#fbc400';
+            } else if (num <= 20) {
+                return '#69c8f2';
+            } else if (num <= 30) {
+                return '#ff7272';
+            } else if (num <= 40) {
+                return '#aaaaaa';
+            }
+
+            return '#b0d840';
+        }
+
+        function updateLog(nums) {
+            let list = document.querySelector('#log-list');
+            let row = '<div class="log-row">';
+
+            for (let i = 0; i < nums.length; i++) {
+                let num = nums[i];
+                row += '<span class="ball" style="background-color: ' + ballColor(num) + '">' + num + '</span>';
+            }
+
+            list.innerHTML = row + '</div>' + list.innerHTML;
+        }
     </script>
 </body>
 </html>

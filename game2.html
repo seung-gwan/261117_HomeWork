@@ -1,11 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>10초 맞추기 | mini</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous">
+    <link rel="stylesheet" href="mini.css">
 </head>
 <body>
-    
+    <header>
+        <div class="box text-center">
+            <a href="index.html">mini</a>
+        </div>
+    </header>
+
+    <main id="ten" class="box">
+        <h1>10초 맞추기</h1>
+        <div id="time" role="timer">0.00초</div>
+        <div id="state" role="status"></div>
+        <button id="play" class="btn btn-primary" type="button">시작</button>
+    </main>
+
+    <script>
+        let time = document.querySelector("#time");
+        let state = document.querySelector("#state");
+        let play = document.querySelector("#play");
+        let step = "ready";
+        let start;
+        let timer;
+
+        function updateTime() {
+            let seconds = ((new Date() - start) / 1000).toFixed(2);
+            time.textContent = seconds + "초";
+            return seconds;
+        }
+
+        play.addEventListener("click", function () {
+            if (step == "ready") {
+                start = new Date();
+                timer = setInterval(updateTime, 10);
+                play.textContent = "멈추기";
+                step = "running";
+            } else if (step == "running") {
+                clearInterval(timer);
+                let seconds = updateTime();
+
+                if (seconds == "10.00") {
+                    time.style.color = "#b0d840";
+                    state.textContent = "성공!";
+                } else {
+                    time.style.color = "#ff7272";
+                    state.textContent = "실패";
+                }
+
+                play.textContent = "다시하기";
+                step = "done";
+            } else {
+                time.textContent = "0.00초";
+                time.style.color = "";
+                state.textContent = "";
+                play.textContent = "시작";
+                step = "ready";
+            }
+        });
+    </script>
 </body>
 </html>

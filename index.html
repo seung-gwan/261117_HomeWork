@@ -18,13 +18,15 @@
     <header id="home">
         <div class="box">
             <div class="text-center">
-                <a href="#home">mini</a>
+                <a href="#home" onclick="return goHome()">mini</a>
             </div>
             <nav class="d-flex">
-                <form onsubmit="return false">
+                <form onsubmit="return searchGames(true)">
                     <label class="v-hidden" for="search">게임 검색</label>
                     <input id="search" class="rounded-0" type="search"
-                           placeholder="게임 검색" oninput="searchGames()">
+                           placeholder="게임 검색" oninput="searchGames(false)" autocomplete="off">
+                    <button id="go" class="btn btn-secondary rounded-0" type="submit">검색</button>
+                    <div id="result" hidden></div>
                 </form>
                 <button type="button" data-bs-toggle="offcanvas" data-bs-target="#menu">
                     ☰
@@ -45,7 +47,7 @@
         </div>
         <nav class="link-nav">
             <a class="nav-link" href="#home" onclick="return closeMenu(this.href)">HOME</a>
-            <a class="nav-link" href="#games" onclick="return closeMenu(this.href)">GAMES</a>
+            <a class="nav-link" href="#games" onclick="return goGames(this.href)">GAMES</a>
             <a class="nav-link" href="community.html">COMMUNITY</a>
             <a class="nav-link" href="news.html">NEWS</a>
             <button id="lang" class="nav-link" type="button">ENGLISH</button>
@@ -62,18 +64,24 @@
                         <span class="v-hidden">게임 1</span>
                     </button>
                     <button type="button" data-bs-target="#slide" data-bs-slide-to="1">
-                        <span class="v-hidden">게임 2</span>
+                        <span id="slide2" class="v-hidden">게임 2</span>
                     </button>
                 </div>
 
                 <div class="carousel-inner">
                     <div class="carousel-item active">
                         <div class="ratio ratio-21x9 game1">
-                            <img src="game1-thumb-v2.png" alt="게임 1 화면">
+                            <a href="game1.html">
+                                <img src="game1-thumb-v2.png" alt="게임 1 화면">
+                            </a>
                         </div>
                     </div>
                     <div class="carousel-item">
-                        <div class="ratio ratio-21x9 game2"></div>
+                        <div class="ratio ratio-21x9 game2">
+                            <a href="game2.html" aria-labelledby="slide2">
+                                <img src="game2-thumb.png" alt="10초 맞추기 타이머">
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -96,15 +104,17 @@
                         <div class="game1-thumb">
                             <img src="game1-thumb-v2.png" alt="제자리에서 도는 로또 공 세 개">
                         </div>
-                        <h3>게임 1</h3>
-                        <p>로또 번호 추첨기</p>
+                        <h3>로또 번호 추첨기</h3>
+                        <p>로또 번호 추첨할 수 있습니다.</p>
                     </a>
                 </article>
                 <article>
                     <a class="d-block" href="game2.html">
-                        <div class="game2-thumb">게임 2 썸네일</div>
-                        <h3>게임 2</h3>
-                        <p>10초 맞추기</p>
+                        <div class="game2-thumb">
+                            <img src="game2-thumb.png" alt="빠르게 바뀌는 타이머 숫자">
+                        </div>
+                        <h3>10초 맞추기</h3>
+                        <p>10초 맞추기 게임입니다.</p>
                     </a>
                 </article>
             </div>
@@ -121,28 +131,27 @@
 
     <script>
         window.onload = function () {
-            searchGames();
+            searchGames(false);
         };
 
-        let lang = document.getElementById('lang');
+        let lang = document.getElementById("lang");
         let texts = document.querySelectorAll(
-            '.v-hidden, #menu h2, main h1, #games h2, ' +
-            '#games .game2-thumb, ' +
-            '#games h3, #games article p, #empty, footer .float-end'
+            ".v-hidden, #menu h2, main h1, #games h2, " +
+            "#games h3, #games article p, #empty, footer .float-end"
         );
-        let pics = document.querySelectorAll('#slide img, .game1-thumb img');
-        let picEn = ['Game 1 screen', 'Three spinning lottery balls'];
+        let pics = document.querySelectorAll("#slide img, .game1-thumb img, .game2-thumb img");
+        let picEn = ["Game 1 screen", "10-second timer", "Three spinning lottery balls", "Stopwatch digits in motion"];
         let ko = [];
         let alt = [];
         let isEn = false;
 
         let en = [
-            'Search games', 'Open menu', 'Menu', 'Close menu',
-            'Featured games', 'Game 1', 'Game 2',
-            'Previous game', 'Next game', 'Games',
-            'Game 1', 'Lotto number picker',
-            'Game 2 thumbnail', 'Game 2', 'Stop at 10 seconds',
-            'No games found.', 'Total visits —'
+            "Search games", "Open menu", "Menu", "Close menu",
+            "Featured games", "Game 1", "Game 2",
+            "Previous game", "Next game", "Games",
+            "Lotto Number Picker", "Draw lotto numbers.",
+            "10-Second Challenge", "Try to stop at exactly 10 seconds.",
+            "No games found.", "Total visits —"
         ];
 
         for (let i = 0; i < texts.length; i++) {
@@ -150,38 +159,42 @@
         }
 
         for (let i = 0; i < pics.length; i++) {
-            alt[i] = pics[i].getAttribute('alt');
+            alt[i] = pics[i].getAttribute("alt");
         }
 
-        lang.addEventListener('click', function () {
+        lang.addEventListener("click", function () {
             isEn = !isEn;
             let text = ko;
 
             if (isEn) {
                 text = en;
-                lang.textContent = 'KOREA';
-                document.querySelector('html').setAttribute('lang', 'en');
+                lang.textContent = "KOREA";
+                document.getElementById("go").textContent = "Search";
+                document.querySelector("html").setAttribute("lang", "en");
             } else {
-                lang.textContent = 'ENGLISH';
-                document.querySelector('html').setAttribute('lang', 'ko');
+                lang.textContent = "ENGLISH";
+                document.getElementById("go").textContent = "검색";
+                document.querySelector("html").setAttribute("lang", "ko");
             }
 
             for (let i = 0; i < texts.length; i++) {
                 texts[i].textContent = text[i];
             }
 
-            document.getElementById('search').setAttribute('placeholder', text[0]);
-            document.getElementById('menu').setAttribute('aria-label', text[2]);
+            document.getElementById("search").setAttribute("placeholder", text[0]);
+            document.getElementById("menu").setAttribute("aria-label", text[2]);
 
             for (let i = 0; i < pics.length; i++) {
                 if (isEn) {
-                    pics[i].setAttribute('alt', picEn[i]);
+                    pics[i].setAttribute("alt", picEn[i]);
                 } else {
-                    pics[i].setAttribute('alt', alt[i]);
+                    pics[i].setAttribute("alt", alt[i]);
                 }
             }
 
-            searchGames();
+            if (!document.getElementById("result").hidden) {
+                searchGames(false);
+            }
         });
 
         function hasWord(text, word) {
@@ -202,38 +215,79 @@
             return false;
         }
 
-        function searchGames() {
-            let word = document.getElementById('search').value;
-            let games = document.querySelectorAll('#games article');
+        function searchGames(move, url) {
+            let word = document.getElementById("search").value;
+            let games = document.querySelectorAll("#games article");
+            let result = document.getElementById("result");
+            let empty = document.getElementById("empty");
+            let links = "";
             let count = 0;
 
             for (let i = 0; i < games.length; i++) {
-                let name = games[i].querySelector('h3').innerHTML;
-                let info = games[i].querySelector('p').innerHTML;
+                let title = games[i].querySelector("h3");
+                let name = title.textContent;
+                let info = games[i].querySelector("p").textContent;
+                let found = hasWord(name, word) || hasWord(info, word);
 
-                if (hasWord(name, word) || hasWord(info, word)) {
-                    games[i].style.display = 'block';
+                if (move) {
+                    if (found) {
+                        games[i].style.display = "block";
+                    } else {
+                        games[i].style.display = "none";
+                    }
+                }
+
+                if (found) {
                     count++;
-                } else {
-                    games[i].style.display = 'none';
+
+                    if (!move && word != "") {
+                        links += "<a href=\"#games\" onclick=\"return pickGame(this.textContent)\">" + title.innerHTML + "</a>";
+                    }
                 }
             }
 
-            let empty = document.getElementById('empty');
-            if (count == 0) {
-                empty.style.display = 'block';
+            if (move) {
+                if (count == 0) {
+                    empty.style.display = "block";
+                } else {
+                    empty.style.display = "none";
+                }
+                result.hidden = true;
+                result.innerHTML = "";
+                if (word != "" || url) {
+                    window.location.href = url || "#games";
+                }
             } else {
-                empty.style.display = 'none';
+                if (count == 0 && word != "") {
+                    links = "<p>" + empty.innerHTML + "</p>";
+                }
+                result.innerHTML = links;
+                result.hidden = word == "";
             }
+
+            return false;
+        }
+
+        function goHome() {
+            document.getElementById("search").value = "";
+            return searchGames(true, "#home");
+        }
+
+        function pickGame(name) {
+            document.getElementById("search").value = name;
+            return searchGames(true);
+        }
+
+        function goGames(url) {
+            let menu = document.getElementById("menu");
+            menu.addEventListener("hidden.bs.offcanvas", function () {
+                window.location.href = url;
+            }, { once: true });
+            return closeMenu();
         }
 
         function closeMenu(url) {
-            let menu = document.getElementById('menu');
-
-            // 메뉴가 닫힌 다음 링크로 이동합니다.
-            menu.addEventListener('hidden.bs.offcanvas', function () {
-                window.location.href = url;
-            }, { once: true });
+            let menu = document.getElementById("menu");
 
             bootstrap.Offcanvas.getInstance(menu).hide();
             return false;
